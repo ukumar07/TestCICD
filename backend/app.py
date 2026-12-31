@@ -1,1 +1,2 @@
-print("Test passed")
+print("Test passed successfully")
+print("V1")
