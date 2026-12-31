@@ -1,0 +1,21 @@
+id: Working
+on:  
+jobs: 
+ check: 
+  uses: actions/setup-python@v5
+  outputs:
+   version: ${{steps.py.outputs.version}}   
+  steps:    
+   - run: backend/**
+   - id: py
+     run: echo "version=$(python --version)" >> "${GITHUB_OUTPUT}"
+ report:
+ needs: jobs
+ steps: 
+  - run: echo "test passed" > result.txt
+  - uses: 
+    with: 
+     name: result
+     path: result.txt
+  - run: echo "${{needs.py.outputs.version}}"
+ 
