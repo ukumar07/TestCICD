@@ -1,4 +1,4 @@
-id: Working
+id: Workings
 on: push
 jobs: 
  check: 
