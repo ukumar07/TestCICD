@@ -1,4 +1,4 @@
-id: Workings
+name: Workings
 on: push
 jobs: 
  check: 
@@ -26,3 +26,4 @@ jobs:
    - run: echo "${{needs.py.outputs.version}}"
  
 
+ 

@@ -1,4 +1,4 @@
-id: Working
+name: Working
 on: push
 jobs: 
  check: 
@@ -25,4 +25,4 @@ jobs:
    - run: echo "test passed" > result.txt
    - run: echo "${{needs.py.outputs.version}}"
  
-
+  
