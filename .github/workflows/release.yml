@@ -1,5 +1,9 @@
 name: Working
-on: push
+on: 
+ push: 
+  branches: [main]
+ workflow_dispatch: 
+ 
 jobs: 
 
  check: 
@@ -24,6 +28,25 @@ jobs:
      with: 
       name: result
       path: result.txt   
-   - run: echo "${{needs.py.outputs.version}}"
+   - run: echo "${{needs.check.outputs.version}}"
  
+ build: 
+  runs-on: ubuntu-latest
+  needs: report
+  steps: 
+   - run: echo "Building"
+
+ staging: 
+  runs-on: ubuntu-latest
+  needs: build
+  environment: staging
+  steps: 
+   - run: echo "staging"
+
+ deploy: 
+  runs-on: ubuntu-latest
+  needs: staging
+  environment: prod
+  steps: 
+   - run: echo "Deployment"
   
